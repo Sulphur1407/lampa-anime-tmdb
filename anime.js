@@ -233,6 +233,12 @@
             });
         };
         screen.onLinesBuild = function (lines) {
+            var history = app.Favorite.continues('anime');
+            if (history.length) {
+                var index = 0;
+                while (index < lines.length && (lines[index].title === 'Прем’єри року' || lines[index].title === 'У топі')) index++;
+                lines.splice(index, 0, {title: 'Продовжити перегляд', params: {}, results: history});
+            }
             lines.forEach(function (line) {
                 if (line.params.sort_by !== 'vote_average.desc') return;
                 line.wide = true;

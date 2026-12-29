@@ -6,6 +6,7 @@ const code = require('node:fs').readFileSync('anime.js', 'utf8');
 function fixture() {
     const f = {requests: [], buttons: [], components: {}, searches: []};
     const app = {
+        Favorite: {continues(type) { assert.equal(type, 'anime'); return f.history || []; }},
         Api: {sources: {tmdb: {get(url, params, ok, fail) { f.requests.push({url,params,ok,fail}); }}}},
         Search: {addSource(s) { f.searches.push(s); }},
         Menu: {addButton(icon, title, action) { f.buttons.push(action); }},
@@ -78,4 +79,19 @@ test('failed translation keeps original name', () => {
     screen.build({results:[{id:8,title:'映画'}]});
     f.requests[0].fail();
     assert.equal(f.rendered.results[0].title,'映画');
+});
+
+test('show unfinished anime after top only for nonempty history', () => {
+    const f = fixture();
+    const screen = f.components.anime_likhtar({});
+    const lines = f.options.categories.slice(0,3).map(row => ({...row, results: []}));
+    screen.onLinesBuild(lines);
+    assert.equal(lines.length, 3);
+    f.history = [{id: 42}];
+    screen.onLinesBuild(lines);
+    assert.equal(lines[1].title, 'У топі');
+    assert.equal(lines[2].title, 'Продовжити перегляд');
+    assert.equal(lines[2].results, f.history);
+    assert.equal(lines[3].title, 'Онгоїнги');
+    assert.equal(f.requests.length, 0);
 });
