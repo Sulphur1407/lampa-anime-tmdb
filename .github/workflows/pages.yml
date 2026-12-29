@@ -1,0 +1,40 @@
+name: Publish stable plugin
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+concurrency:
+  group: stable-pages
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: github.event.release.prerelease == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: |
+          node --check anime.js
+          node --test tests/*.test.cjs
+          version=$(awk 'NR==1 {print $5}' anime.js)
+          test "$GITHUB_REF_NAME" = "v$version"
+          mkdir public
+          cp anime.js public/
+          sed "s/@VERSION@/$version/g" site/index.html > public/index.html
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: public
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4

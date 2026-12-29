@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="uk">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lampa Anime TMDB · Встановлення</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#382339,transparent 65%),#12121c;color:#faf5eb;font:18px/1.55 system-ui,sans-serif;min-height:100vh}main{max-width:780px;padding:10vh 6vw;margin:auto}h1{font-size:clamp(38px,7vw,72px);line-height:1.04;letter-spacing:-.05em;margin:.4em 0}a,small{color:#ffac93}p,li{color:#dad7e5}li{margin:12px 0}input,button{padding:15px;border-radius:10px;border:0;font:inherit}input{width:100%;background:#272534;color:white;font:16px monospace}button{background:#ffac93;color:#211521;cursor:pointer;margin:12px 0 32px;font-weight:650}footer{font-size:15px}
+</style>
+<main>
+<small>ДОПОВНЕННЯ ДЛЯ ЛІХТАРЯ · v@VERSION@</small>
+<h1>Lampa Anime TMDB</h1>
+<p>Дев’ять підбірок аніме, дати прем’єр і пошук TMDB Anime. Для онгоїнгів під постером видно сезон і останню серію.</p>
+<h2>Як встановити</h2>
+<ol>
+<li>У розширеннях Lampa увімкніть <a href="https://syvyj.github.io/studios_4lampa/likhtar.js">Ліхтар 3.0</a> та перезапустіть застосунок.</li>
+<li>Додайте ще одне розширення за адресою нижче.</li>
+<li>Перезапустіть Lampa й відкрийте <strong>Anime</strong> латиницею.</li>
+</ol>
+<input readonly aria-label="Адреса плагіна" id="url" value="https://sulphur1407.github.io/lampa-anime-tmdb/anime.js">
+<button id="copy">Скопіювати адресу</button>
+<footer><a href="https://github.com/Sulphur1407/lampa-anime-tmdb">Код і документація</a> · <a href="https://github.com/Sulphur1407/lampa-anime-tmdb/releases">Історія релізів</a></footer>
+</main>
+<script>
+const field=document.getElementById('url');
+document.getElementById('copy').onclick=async function(){
+try{await navigator.clipboard.writeText(field.value);this.textContent='Скопійовано'}
+catch{field.select();this.textContent='Скопіюйте виділену адресу'}
+}
+</script>
+</html>
